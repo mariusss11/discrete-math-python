@@ -1,26 +1,28 @@
-# 1 2 3 -> [[],[1],[2],[3],[1,2],[1,3],[2,3],[1,2,3]]
+unique = []
+for item in input().split():
+    # remove duplicates
+    if item not in unique:
+        unique.append(item)
 
-def generate_subsets(s, index, curr, res):
-    # if it is the end case (we've for to the end list) we stop and add the element itself (the list itself)
-    if index == len(s):
-        res.append(curr[:])
-        return
+# power set
+result = [[]]
+for item in unique:
+    old = []
+    for subset in result:
+        old.append(subset)
+    for subset in old:
+        result.append(subset + [item])
 
-    curr.append(s[index])                         # include
-    generate_subsets(s, index + 1, curr, res)
-    curr.pop()                                    # backtrack: fără argument
-    generate_subsets(s, index + 1, curr, res)     # exclude
 
-def power_set(s):
-    res = []
-    generate_subsets(s, 0, [], res)
-    return res
+        # print(subset + [item])
+        # print(len(subset + [item]) == 3)
 
-user_input = input().split()
-res = power_set(user_input)
+        # if ((int(len(subset + [item])) == 3) or (int(len(subset + [item])) == 4)):
+        #     result.append(subset + [item])
 
-print("The results in res list: ")
-print(res)
-# or
+        # print(len(subset + [item]))
+        # if ((len(subset + [item]) == 3) or (len(subset + [item]) == 4)):
+            # result.append(subset + [item])
 
-print("[" + ",".join("[" + ",".join(x) + "]" for x in res) + "]")
+print("=================")
+print("[" + ", ".join("[" + ", ".join(subset) + "]" for subset in result if len(subset) == 3 or len(subset) == 4) + "]  ")

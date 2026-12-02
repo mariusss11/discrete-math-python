@@ -1,33 +1,52 @@
-import math
+number = int(input())
+digits = []
 
-num = input()
+# turn the number in an array of chars
+for char in str(number):
+    digits.append(char)
 
-# https://pynative.com/python-count-digits-of-number/
-count = len(str(abs(int(num)))) # Convert number to string and count its length
-print("Number of digits:", count)
+n = len(digits)
 
-# digits = []
+pivotIndex = None
 
-# for i in range(0,count):
-#     digits.append(int(num[i]))
+# n = 5
+# 3 4 5 6 7
+# 0 1 2 3 4
 
-num_digits = list(num)
+# start, end, step
+for i in range(n - 2, -1, -1):
+    print("Checking:", digits[i], ">", digits[i + 1])
 
-print(num_digits)
+    if digits[i] > digits[i + 1]:
+        pivotIndex = i
+        pivot = digits[i]
+        break
 
-new_num = []
+if pivotIndex is None:
+    print("No smaller number exists")
 
+else:
+    # all numbers after pivot index
+    afterPivot = digits[pivotIndex + 1:]
 
-for i in range(0, count - 1):
-    if (int(num[i]) > int(num[i+1])):
-        temp = num[i]
-        num[i] = num[i+1]
-        num[i+1] = temp
+    # check for the largest number in the afterPivot that is smaller than the pivot itself 
+    swapDigit = None
+    for i in afterPivot:
+        if i < pivot:
+            # if the swapDigit has not been changed or we found a bigger number
+            if swapDigit is None or i > swapDigit:
+                swapDigit = i
 
-print(num_digits)
+    # Find the index of swapDigit
+    swapIndex = digits.index(swapDigit, pivotIndex + 1)
 
-# 110 -> 101
-# 52 -> 25
-# 654 -> 456
-# 483 -> 348
-# 213 -> 123
+    # change the pivot
+    temp = digits[pivotIndex]
+    digits[pivotIndex] = digits[swapIndex]
+    digits[swapIndex] = temp
+
+    # sort the numbers descending for getting the biggest possible number
+    digits[pivotIndex + 1:] = sorted(digits[pivotIndex + 1:], reverse=True)
+
+    result = ''.join(digits)
+    print(result)
