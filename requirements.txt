@@ -1,0 +1,9 @@
+# Third-party packages used by the labs
+matplotlib    # lab-02/graphs.py (frequency diagrams)
+networkx      # lab-03/ex3.py (social network analysis)
+
+# For the notebooks in notebooks/
+jupyter
+
+# Note: the Mastermind GUI (lab-02/bonus/mastermind_gui.py) also needs Tkinter.
+# It ships with most Python installs; on Debian/Ubuntu: sudo apt install python3-tk
