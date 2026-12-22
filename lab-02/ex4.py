@@ -1,45 +1,33 @@
+# Problem 4: Shortest Palindrome (no external or standard libraries used)
 
 
-
-def print_string(string):
-    is_palindrome = True
+def is_palindrome(string):
     length = len(string)
-    i = 0
-    for i in range(0, int(length / 2), 1):
-        print(str(i) + " " + string[i])
+    for i in range(length // 2):
+        if string[i] != string[length - i - 1]:
+            return False
+    return True
 
 
-def check_palindrome(string):
-    is_palindrome = True
+def shortest_palindrome(string):
+    """
+    Finds the longest palindromic prefix of `string`, then prepends
+    the reverse of the remaining suffix to form the shortest palindrome.
+    """
     length = len(string)
-    i = 0
-    for i in range(0, int(length / 2), 1):
-        if (not (string[i] == string[length - i - 1])):
-            is_palindrome = False
-            break
-    return is_palindrome
-
-string = input()
-print("Your inpus is: " + string)
-
-# check if the input is palindrome
-if (check_palindrome(string)):
-    print(string)
-    exit()
+    for end in range(length, 0, -1):
+        if is_palindrome(string[:end]):
+            suffix_to_prepend = string[end:][::-1]
+            return suffix_to_prepend + string
+    return string
 
 
-length = len(string)
-added_chars = ""
+def main():
+    string = input("Enter string: ")
+    print("Your input is:", string)
+    result = shortest_palindrome(string)
+    print("Shortest palindrome:", result)
 
 
-for i in range(length - 1, -1, -1):
-    added_chars += string[i]
-
-    new_string = added_chars + string
-
-    if check_palindrome(new_string):
-        print(new_string)
-        break
-
-
-    
+if __name__ == "__main__":
+    main()
